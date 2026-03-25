@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-pig
+      author: alexandr
+      comment: first liquibase migration
+      changes:
+        - createTable:
+            tableName: pig
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    unique: true
+              - column:
+                  name: age
+                  type: int
+              - column:
+                  name: city
+                  type: varchar(63)
